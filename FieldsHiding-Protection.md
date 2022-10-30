@@ -1,6 +1,7 @@
 This protection is hiding initializing of fields.
 
-Open `config.json` to configure
+**This protection ignores any order and always executing after all protections.**
+<br>Open `config.json` to configure
 ```json
 {
   "Protections": [
