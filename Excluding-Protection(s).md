@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 
-[assembly: Obfuscation(Feature = "Name")] // Ignoring whole assembly
+[assembly: Obfuscation(Feature = "Name")] // Ignoring whole assembly or in the AssemblyInfo.cs (sometimes it would not exist in your project)
 namespace Project
 {
 }
