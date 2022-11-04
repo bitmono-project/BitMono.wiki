@@ -1,6 +1,7 @@
 This protection is against debugging with `breakpoints`.
 
-Open `config.json` to configure
+## Configuring:
+Open `config.json`
 
 ```json
 {
