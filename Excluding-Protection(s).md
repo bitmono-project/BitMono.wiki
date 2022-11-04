@@ -1,7 +1,7 @@
-Add [Obfuscation] attribute
 ```cs
 using System;
 using System.Xml.Serialization;
+using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 
 [assembly: Obfuscation(Feature = "Name")] // Ignoring whole assembly
@@ -9,9 +9,7 @@ namespace Project
 {
 }
 
-using System.Runtime.CompilerServices;
-
-// enough to add attribute to whole class type to ignore obfuscation of concrete protection
+// Enough to add attribute to whole class type to ignore obfuscation of concrete protection
 [Obfuscation(Feature = "Renamer")] // Add this attribute to ignore renaming of method
 class MyClass
 {
