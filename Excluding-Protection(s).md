@@ -1,39 +1,33 @@
 Add [Obfuscation] attribute
 ```cs
+using System;
+using System.Xml.Serialization;
+using Newtonsoft.Json;
+
 [assembly: Obfuscation(Feature = "Name")] // Ignoring whole assembly
 namespace Project
 {
 }
 
-[Obfuscation(Feature = "Name")] // Adding ObfuscationAttribute once is enough to ignore members
-public class Class
+using System.Runtime.CompilerServices;
+
+// enough to add attribute to whole class type to ignore obfuscation of concrete protection
+[Obfuscation(Feature = "Renamer")] // Add this attribute to ignore renaming of method
+class MyClass
 {
-    [Obfuscation(Feature = "Name")]
-    [Obfuscation(Feature = "Name1")]
-    string Text2;
-
-    // There is no need to add obfuscation attribute to ctor or cctor
-    public Class()
+    [MethodImpl(MethodImplOptions.NoInlining)] // Add this attribute to ignore renaming of method
+    void MyMethod()
     {
-    }
-    // There is no need to add obfuscation attribute to ctor or cctor
-    static Class()
-    {
-    }
-    
-    [Obfuscation(Feature = "Name")]
-    string Text1 { get; }
-
-    [Obfuscation(Feature = "Name")]
-    void Method()
-    {
+        // potential critical code used to be here
     }
 
-    [Obfuscation(Feature = "Name")]
-    delegate void MethodDelegate(object obj);
-
-    [Obfuscation(Feature = "Name")]
-    event Action OnMagicHappens;
+    // Add this attribute to ignore renaming of method
+    [Obfuscation(Feature = "Renamer")]  // This attribute is won`t work in this case, because 'MyClass' has attribute with the same feature and `ApplyToMembers` set to true
+    [Obfuscation(Feature = "CallToCalli")] 
+    void MyAnotherMethod()
+    {
+        // potential critical code used to be here
+    }
 }
 
 // Obfuscation will be still applied to the inherted type
@@ -58,4 +52,17 @@ public class InterfaceImplementation : IInterface
         return Task.CompletedTask;
     }
 }
+
+
+[Serializable] // Marking as serializable attribute is enough to ignore everything in this model
+class ProductModel
+{
+    [XmlAttribute("Product Name")] // Marking as Xml attribute
+    string Name { get; set; }
+    [JsonProperty("Product Description")] // Or marking as Json Property
+    string Description { get; set; }
+    [XmlAttribute("Product Price")]
+    double Price { get; set; }
+}
+
 ```
