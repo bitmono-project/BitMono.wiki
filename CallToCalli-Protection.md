@@ -3,14 +3,3 @@ This protection is changing `call` instruction to `calli` by getting `native fun
 _Makes calling faster than before (`optimization`)._
 
 **This protection ignores any order and always executing after all protections.**
-<br>Open `protections.json` to configure
-```json
-{
-  "Protections": [
-    {
-      "Name": "CallToCalli",
-      "Enabled": true
-    }
-  ],
-}
-```
