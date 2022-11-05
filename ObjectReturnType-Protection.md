@@ -1,1 +1,1 @@
-This protection is change method return type to `object`.
+This protection is changing method return type to `object`.
