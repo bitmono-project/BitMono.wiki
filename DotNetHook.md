@@ -14,14 +14,3 @@ static void HelloWorld()
 ```
 
 **This protection ignores any order and always executing after all protections.**
-<br>Open `protections.json` to configure
-```json
-{
-  "Protections": [
-    {
-      "Name": "DotNetHook",
-      "Enabled": true
-    }
-  ],
-}
-```
