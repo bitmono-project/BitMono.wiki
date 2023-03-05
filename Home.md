@@ -1,1 +1,1 @@
-Welcome to the BitMono wiki!
+Wiki (docs) moved [here](https://bitmono.readthedocs.io/en/latest/)
